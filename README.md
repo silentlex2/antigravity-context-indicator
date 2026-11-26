@@ -49,13 +49,9 @@
 }
 ```
 
-几个实测结论，能省掉别人重新挖一遍的功夫：
+面板只读三个值：`estimatedTokensUsed` / `maxContextTokens` 出百分比，`tokenBreakdown.groups` 出分层明细。
 
-* **分母是 512000，不是模型目录里的 `maxTokens`。** `GetAvailableModels` 返回的是能力上限（Gemini 4 家族 1,048,576，Claude 5.5 1,000,000），拿它当窗口会算出 3.3% 这种假数字。真正的窗口在 `contextWindowMetadata.maxContextTokens`，同时 `checkpointConfig.maxTokenLimit` 也是 512000。
-* **`chatModel` 只挂在 `generatorMetadata` 里，不在 steps 里。** 要取窗口指标必须读 `trajectory.generatorMetadata[last].chatModel.chatStartMetadata.contextWindowMetadata`，翻 steps 是找不到的。
-* **`Chat Messages` 会吃掉绝大部分。** 上面例子里 441,996 / 465,492 ≈ 95%，这也是长会话很快撞到 compaction 的原因。
-* `Mcp Tools` 这一组只在真的配了 MCP server 时才出现；没配就没有。
-* `Tools` 和 `Chat Messages` 在中文词条里没有对应翻译，所以永远显示英文，不是 bug。
+分组名由服务端返回，所以中文界面下会显示中文，`Tools`、`Chat Messages` 这类没有中文词条的保持英文；`Mcp Tools` 只在配置了 MCP server 时出现。
 
 ---
 
