@@ -1,0 +1,11 @@
+# injector runtime state
+.agent.pid
+node_modules/
+*.log
+
+# ad-hoc screenshots from dev/cdp.js
+shot*.png
+out/
+
+.DS_Store
+Thumbs.db

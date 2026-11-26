@@ -1,0 +1,15 @@
+{
+  "name": "antigravity-context-indicator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Re-inject Antigravity context-window usage panel over the Electron DevTools protocol",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": ["antigravity", "context-window", "tokens", "cdp"],
+  "license": "MIT"
+}
